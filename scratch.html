@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Passion Page — Samantha Holiday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="top-nav" id="top">
+        <a href="index.html">← Back to Professional Site</a>
+        <div class="nav-right">
+            <a href="resume.html">Résumé</a>
+            <a href="gameproject.html">Game</a>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <p class="eyebrow">From Scratch Page</p>
+            <h1>Exploring My <span>Passions</span></h1>
+            <p class="subtitle">A journey through what fascinates me most.</p>
+            <a href="#resume-section" class="anchor-btn">Jump to Résumé ↓</a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- DIV 1: INTERESTS BLOCK -->
+        <div class="content-block">
+            <h2>My Interests</h2>
+            <p>This page is a look into the things I love thinking about, talking about, and exploring — from travel to finance to the outdoors.</p>
+
+            <h3>Top Travel Destinations</h3>
+            <!-- ORDERED LIST with nested UNORDERED LIST (rubric requirement) -->
+            <ol class="travel-list">
+                <li>Europe
+                    <ul>
+                        <li>Switzerland — the Alps</li>
+                        <li>Italy — the Amalfi Coast</li>
+                    </ul>
+                </li>
+                <li>Asia
+                    <ul>
+                        <li>Japan — Kyoto</li>
+                        <li>Thailand — Bangkok</li>
+                    </ul>
+                </li>
+                <li>North America
+                    <ul>
+                        <li>Canada — Banff National Park</li>
+                        <li>Mexico — Tulum</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- DIV 2: MEDIA BLOCK -->
+        <div class="media-block">
+            <h2>Visual Inspiration</h2>
+            <p>Sometimes the best way to share a passion is to show it.</p>
+
+            <!-- IMAGE (rubric requirement — not from Bootstrap) -->
+            <img src="IMG_1809.jpeg" alt="My Inspiration Photo" />
+
+            <h3>Feature Video</h3>
+            <!-- EMBEDDED YOUTUBE VIDEO (rubric requirement) -->
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- DIV 3: RESUME + DATA BLOCK -->
+        <!-- ON-PAGE ANCHOR (rubric requirement) -->
+        <div class="data-block" id="resume-section">
+            <h2>Professional Background (Résumé)</h2>
+
+            <div class="resume-content">
+                <h3>Education</h3>
+                <p>Brigham Young University — Pre-Business, Finance &nbsp;·&nbsp; GPA 3.90</p>
+
+                <h3>Experience</h3>
+                <p>Data &amp; Reporting Intern — World Archive Holdings</p>
+                <p>Retail Real Estate Case Competition — Team Member</p>
+                <p>Swim Instructor — Granite Health and Fitness</p>
+
+                <h3>Skills</h3>
+                <p>HTML5 · CSS3 · VBA · Tableau · Data Analysis · Financial Modeling</p>
+            </div>
+
+            <hr>
+
+            <h2>Interactive Data</h2>
+            <!-- TABLEAU EMBED (rubric requirement) -->
+            <div class="tableauPlaceholder" id="viz1778661056780" style="position: relative">
+                <noscript>
+                    <a href="#">
+                        <img alt="HogwartsOverHemingway"
+                            src="https://public.tableau.com/static/images/Ho/HogwartsOverHemingwayIronViz2026/HogwartsOverHemingway/1_rss.png"
+                            style="border: none" />
+                    </a>
+                </noscript>
+                <object class="tableauViz" style="display:none;">
+                    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+                    <param name="embed_code_version" value="3" />
+                    <param name="site_root" value="" />
+                    <param name="name" value="HogwartsOverHemingwayIronViz2026/HogwartsOverHemingway" />
+                    <param name="tabs" value="no" />
+                    <param name="toolbar" value="yes" />
+                    <param name="static_image" value="https://public.tableau.com/static/images/Ho/HogwartsOverHemingwayIronViz2026/HogwartsOverHemingway/1.png" />
+                    <param name="animate_transition" value="yes" />
+                    <param name="display_static_image" value="yes" />
+                    <param name="display_spinner" value="yes" />
+                    <param name="display_overlay" value="yes" />
+                    <param name="display_count" value="yes" />
+                    <param name="language" value="en-US" />
+                </object>
+            </div>
+            <script type="text/javascript">
+                var divElement = document.getElementById('viz1778661056780');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width = '100%';
+                vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+
+            <hr>
+
+            <h3>Try My Game!</h3>
+            <p>Check out the word guessing game I built — <a href="gameproject.html">play it here →</a></p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p><a href="#top">↑ Back to Top</a> &nbsp;|&nbsp; <a href="index.html">Professional Site</a> &nbsp;|&nbsp; <a href="gameproject.html">Web Game</a></p>
+        <p class="footer-credit">© 2026 Samantha Holiday · IS 201</p>
+    </footer>
+
+</body>
+</html>

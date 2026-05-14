@@ -1,0 +1,362 @@
+/* ================================================
+   scratch.css — From-Scratch Passion Page
+   Custom stylesheet — Samantha Holiday IS 201
+   ================================================ */
+
+/* STYLE 1 — Reset & Base with custom background color (rubric requirement) */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif; /* font family — rubric requirement */
+    background: linear-gradient(180deg, #0b0f1e 0%, #060910 100%); /* custom background — rubric requirement */
+    color: #e8e4d8; /* font color — rubric requirement */
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* STYLE 2 — Headings (font family + font color — rubric requirement) */
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif; /* font family — rubric requirement */
+    color: #ffffff; /* font color — rubric requirement */
+    letter-spacing: 0.02em;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+}
+
+h1 span {
+    color: #f9a01b;
+}
+
+h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 50px; height: 2px;
+    background: linear-gradient(90deg, #f9a01b, transparent);
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #f9a01b; /* font color — rubric requirement */
+    margin-top: 1.5rem;
+    margin-bottom: 0.6rem;
+}
+
+/* STYLE 3 — Paragraph & link text (font color — rubric requirement) */
+p {
+    font-size: 0.97rem;
+    color: #9a9ab0; /* font color — rubric requirement */
+    margin-bottom: 1rem;
+    line-height: 1.85;
+    font-weight: 300;
+}
+
+a {
+    color: #f9a01b;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(249,160,27,0.4), transparent);
+    margin: 2rem 0;
+}
+
+/* STYLE 4 — Lists (font color — rubric requirement) */
+ol.travel-list {
+    padding-left: 1.5rem;
+    margin-top: 1rem;
+    color: #ffffff; /* font color — rubric requirement */
+}
+
+ol.travel-list > li {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+ol.travel-list ul {
+    padding-left: 1.2rem;
+    margin-top: 0.4rem;
+}
+
+ol.travel-list ul li {
+    list-style: '› ';
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: #8888a8; /* font color — rubric requirement */
+    margin-bottom: 0.3rem;
+}
+
+/* ================================================
+   DIV 1 — Navigation (positioning — rubric requirement)
+   ================================================ */
+nav.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6, 9, 16, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(249, 160, 27, 0.25);
+}
+
+nav.top-nav a {
+    color: #f9a01b;
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+nav.top-nav a:hover {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+nav.top-nav .nav-right {
+    display: flex;
+    gap: 2rem;
+}
+
+/* ================================================
+   DIV 2 — Header (positioning — rubric requirement)
+   ================================================ */
+header {
+    text-align: center;
+    padding: 110px 20px 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(249,160,27,0.15) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 15%; right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(249,160,27,0.5), transparent);
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #f9a01b;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #6a6a8a;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+}
+
+.anchor-btn {
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    border: 1px solid rgba(249,160,27,0.6);
+    color: #f9a01b;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    font-weight: 500;
+}
+
+.anchor-btn:hover {
+    background: #f9a01b;
+    color: #0b0f1e;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+/* ================================================
+   DIV 3 — Main Content Area (positioning — rubric requirement)
+   ================================================ */
+main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 60px 25px;
+}
+
+/* Content blocks inside main */
+.content-block,
+.media-block,
+.data-block {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-left: 4px solid #f9a01b;
+    border-radius: 6px;
+    padding: 45px 50px;
+    margin-bottom: 30px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-block::before,
+.media-block::before,
+.data-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #f9a01b, transparent);
+    border-radius: 6px 6px 0 0;
+}
+
+.content-block:hover,
+.media-block:hover,
+.data-block:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Images */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: 6px;
+    border: 2px solid rgba(249,160,27,0.3);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+}
+
+/* YouTube responsive embed */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    margin: 1.5rem 0;
+    border-radius: 6px;
+    border: 1px solid rgba(249,160,27,0.2);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+}
+
+/* Resume content inside data block */
+.resume-content {
+    border-left: 2px solid rgba(249,160,27,0.3);
+    padding-left: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Tableau */
+.tableauPlaceholder {
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(249,160,27,0.15);
+    margin: 1.5rem 0;
+}
+
+/* Footer */
+footer {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2.5rem 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f9a01b, transparent);
+}
+
+footer p {
+    font-size: 0.82rem;
+    color: #5a5a7a;
+    margin-bottom: 0.5rem;
+}
+
+footer a {
+    color: #f9a01b;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+footer a:hover { color: #ffd700; }
+
+.footer-credit {
+    font-size: 0.75rem;
+    color: #3a3a4a;
+    letter-spacing: 1px;
+    margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+    nav.top-nav { padding: 0.9rem 1.2rem; }
+    header { padding: 70px 20px 60px; }
+    .content-block, .media-block, .data-block { padding: 28px 22px; }
+    h2 { font-size: 1.5rem; }
+    main { padding: 40px 15px; }
+}

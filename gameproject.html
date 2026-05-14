@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Guessing Game — Samantha Holiday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #0b0f1e 0%, #060910 100%);
+            color: #e8e4d8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            background: rgba(6,9,16,0.92);
+            backdrop-filter: blur(20px);
+            padding: 18px 40px;
+            border-bottom: 1px solid rgba(249,160,27,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: #f9a01b;
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: #ffd700; }
+
+        .nav-right { display: flex; gap: 2rem; }
+
+        .game-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .app-container {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(249,160,27,0.2);
+            border-left: 4px solid #f9a01b;
+            border-radius: 8px;
+            padding: 50px 45px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #f9a01b, transparent);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #f9a01b;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .hint-text {
+            font-size: 0.9rem;
+            color: #8888a8;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            min-height: 24px;
+        }
+
+        .word-display {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .letter-box {
+            width: 42px;
+            height: 52px;
+            border-bottom: 3px solid #f9a01b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #f9a01b;
+            text-transform: uppercase;
+        }
+
+        .lives {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 1.5rem;
+        }
+
+        .heart { font-size: 1.3rem; transition: all 0.3s; }
+        .heart.lost { opacity: 0.15; filter: grayscale(1); }
+
+        .wrong-label {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #5a5a7a;
+            margin-bottom: 0.4rem;
+        }
+
+        .wrong-letters {
+            font-size: 1.1rem;
+            color: #e74c3c;
+            letter-spacing: 4px;
+            font-weight: 600;
+            min-height: 28px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        #message {
+            font-size: 1rem;
+            font-weight: 600;
+            min-height: 28px;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .msg-win { color: #f9a01b; }
+        .msg-lose { color: #e74c3c; }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        input[type="text"] {
+            width: 60px;
+            padding: 12px;
+            font-size: 1.3rem;
+            text-align: center;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(249,160,27,0.4);
+            border-radius: 4px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #f9a01b;
+            background: rgba(249,160,27,0.05);
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 3px;
+            transition: all 0.25s;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .btn-guess { background: #f9a01b; color: #0b0f1e; }
+        .btn-guess:hover { background: #ffd700; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(249,160,27,0.3); }
+
+        .btn-new { background: transparent; color: #f9a01b; border: 1px solid rgba(249,160,27,0.5); margin-top: 0.5rem; }
+        .btn-new:hover { background: rgba(249,160,27,0.1); transform: translateY(-2px); }
+
+        .score-line {
+            font-size: 0.78rem;
+            color: #5a5a7a;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.4);
+            padding: 25px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer a { color: #f9a01b; text-decoration: none; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; }
+        footer a:hover { color: #ffd700; }
+
+        .footer-credit { color: #3a3a4a; font-size: 0.75rem; margin-top: 8px; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="scratch.html">← Passion Page</a>
+        <div class="nav-right">
+            <a href="index.html">Home</a>
+            <a href="resume.html">Résumé</a>
+        </div>
+    </nav>
+
+    <div class="game-wrapper">
+        <div class="app-container">
+            <p class="eyebrow">Word Guessing Game</p>
+            <h1>Guess the Word</h1>
+            <p class="hint-text" id="hint-text">Loading hint...</p>
+
+            <div class="lives" id="lives"></div>
+            <div class="word-display" id="word-display"></div>
+
+            <p class="wrong-label">Wrong Guesses</p>
+            <p class="wrong-letters" id="wrong-letters">—</p>
+
+            <p id="message"></p>
+
+            <div class="input-row">
+                <input type="text" id="letter-input" maxlength="1" placeholder="A" />
+                <button class="btn-guess" onclick="guessLetter()">Guess</button>
+            </div>
+
+            <button class="btn-new" onclick="newGame()">New Word</button>
+            <p class="score-line" id="score-line">Wins: 0 · Losses: 0</p>
+        </div>
+    </div>
+
+    <footer>
+        <p><a href="scratch.html">← Back to Passion Page</a></p>
+        <p class="footer-credit">© 2026 Samantha Holiday · IS 201</p>
+    </footer>
+
+    <script>
+        const words = [
+            { word: "FINANCE",   hint: "Managing money and investments" },
+            { word: "BUDGET",    hint: "A plan for spending and saving" },
+            { word: "EQUITY",    hint: "Ownership value in a company" },
+            { word: "MARKET",    hint: "Where buyers and sellers meet" },
+            { word: "REVENUE",   hint: "Total income earned by a business" },
+            { word: "INVEST",    hint: "Put money in to gain a return" },
+            { word: "PROFIT",    hint: "Money left after expenses" },
+            { word: "VENTURE",   hint: "A risky business enterprise" },
+            { word: "TABLEAU",   hint: "A popular data visualization tool" },
+            { word: "DIVIDEND",  hint: "A share of company earnings paid to investors" },
+            { word: "PORTFOLIO", hint: "A collection of investments" },
+            { word: "ANALYSIS",  hint: "Detailed examination of data" },
+        ];
+
+        const MAX_WRONG = 6;
+        let currentWord = '';
+        let currentHint = '';
+        let guessed = [];
+        let wrong = [];
+        let wins = 0;
+        let losses = 0;
+        let gameOver = false;
+
+        function newGame() {
+            const pick = words[Math.floor(Math.random() * words.length)];
+            currentWord = pick.word;
+            currentHint = pick.hint;
+            guessed = [];
+            wrong = [];
+            gameOver = false;
+            document.getElementById('letter-input').value = '';
+            document.getElementById('message').innerText = '';
+            document.getElementById('message').className = '';
+            render();
+        }
+
+        function render() {
+            const display = document.getElementById('word-display');
+            display.innerHTML = currentWord.split('').map(letter => {
+                const revealed = guessed.includes(letter);
+                return `<div class="letter-box">${revealed ? letter : ''}</div>`;
+            }).join('');
+
+            document.getElementById('wrong-letters').innerText =
+                wrong.length > 0 ? wrong.join('  ') : '—';
+
+            const livesEl = document.getElementById('lives');
+            livesEl.innerHTML = '';
+            for (let i = 0; i < MAX_WRONG; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'heart' + (i >= (MAX_WRONG - wrong.length) ? ' lost' : '');
+                heart.innerText = '❤️';
+                livesEl.appendChild(heart);
+            }
+
+            document.getElementById('hint-text').innerText = 'Hint: ' + currentHint;
+            document.getElementById('score-line').innerText = `Wins: ${wins}  ·  Losses: ${losses}`;
+        }
+
+        function guessLetter() {
+            if (gameOver) return;
+            const input = document.getElementById('letter-input');
+            const letter = input.value.toUpperCase().trim();
+            input.value = '';
+            input.focus();
+
+            if (!letter || !/^[A-Z]$/.test(letter)) return;
+            if (guessed.includes(letter) || wrong.includes(letter)) {
+                document.getElementById('message').innerText = 'Already guessed ' + letter + '!';
+                return;
+            }
+
+            if (currentWord.includes(letter)) {
+                guessed.push(letter);
+                const allGuessed = currentWord.split('').every(l => guessed.includes(l));
+                if (allGuessed) {
+                    wins++;
+                    gameOver = true;
+                    document.getElementById('message').innerText = '🎉 You got it!';
+                    document.getElementById('message').className = 'msg-win';
+                }
+            } else {
+                wrong.push(letter);
+                if (wrong.length >= MAX_WRONG) {
+                    losses++;
+                    gameOver = true;
+                    currentWord.split('').forEach(l => guessed.push(l));
+                    document.getElementById('message').innerText = '💀 The word was ' + currentWord;
+                    document.getElementById('message').className = 'msg-lose';
+                }
+            }
+            render();
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') guessLetter();
+        });
+
+        newGame();
+    </script>
+
+</body>
+</html>
